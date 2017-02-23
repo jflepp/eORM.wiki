@@ -1,7 +1,7 @@
 # Table of Contents
-- [Installation](Installation.md)
-- [Working with objects](Objects.md)
-- - [Insert](insert.md)
-- - [Query](query.md)
-- - [Update](update.md)
-- - [Delete](delete.md)
+- [Installation](Installation)
+- [Working with objects](Objects)
+- - [Insert](objects/insert)
+- - [Query](objects/query)
+- - [Update](objects/update)
+- - [Delete](objects/delete)
