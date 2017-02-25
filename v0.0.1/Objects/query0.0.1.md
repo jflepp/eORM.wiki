@@ -1,44 +1,7 @@
-## manage table objects
-lets assume you generated a database using following script
-``` SQL
-CREATE TABLE project(
-    ID  INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
-    name VARCHAR(30)
-);
-```
-then always call the 'connect()' function before using eORM
-``` php
-$eORM->connect();
-```
-you can now create objects using the generated classes
-``` php
-$project = new project();
-```
-### insert new object
-to insert a new object use the `ìnsert()` method of eORM
-``` php
-$eORM->insert($project);
-```
-The object will automaticly obtain a new ID
-### delete object
-Call `delete` for delete operations
-```php
-$eORM->delete($project);
-```
-the object will automaticly be set to null if the operation was
-successfull.
-### update object
-simply call `update` 
-``` php
-$eORM->update($project)
-```
-
-### query for objects
+# Query objects
 to query objects use the `query` function. 
 
-#### query using object and arrays
-This is the most used method to query since it returns objects
-and not arrays.
+## basic querying
 ``` php
 // search for all projects
 $eORM->query(new project,array());
@@ -111,39 +74,27 @@ $eORM->query(new project,array(
     )
 ));
 ```
-#### query using prepared statements
+## manual query
 ```php
-$eORM->SQLquery(array(
+$eORM->database->query(array(
     'sql'=>'SELECT * FROM project WHERE ID=:id',
     ':id'=>3
 ));
 ```
 Is also possible but it is not recommended since
-eORM will execute all querys using bindings and the response will 
+eORM already executes all querys using bindings and the response will 
 contain arrays and not objects of the classes
 
-#### Offset and Limit
+```php
+$eORM->database->script('SELECT * FROM project WHERE ID=3'));
+```
+Is a possibility too but really isn't required;
+
+## Offset and Limit
 There are also two optional offset and limit parameters.
 The default values are
 - offset: 0
 - limit: 100
 ``` php
 $eORM->query(new object(),array(),0,100);
-```
-
-The query returns only one object if there is only one result
-and an array of objects if there are several results.
-### consisteny check
-you can also check if an object is consistent
-with the database by using the `cons_check` function
-``` php
-$project = new project();
-$project->name = "project";
-$eORM->insert($project);
-
-var_dump($eORM->cons_check($project)); // returns true
-$project->name = "new name";
-var_dump($eORM->cons_check($project)); // returns false
-$eORM->update($project);
-var_dump($eORM->cons_check($project)); // returns true
 ```
